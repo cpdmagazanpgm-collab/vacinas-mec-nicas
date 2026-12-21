@@ -1,0 +1,122 @@
+FARMALÍDER — CENTRAL DE ETIQUETAS 2.3
+Encanta Cliente + Vacinas na mesma janela, com cara de aplicativo
+Zebra ZT231 / 203 dpi
+
+COMO A JANELA FUNCIONA (2.2)
+Menu lateral à esquerda: Início, Vacinas e Encanta Cliente. A área aberta fica
+destacada. Na parte de baixo há Ajuda e Sobre.
+O botão com três linhas (ao lado do título) ou Ctrl+B recolhe o menu e deixa só
+os ícones. Em telas menores ele se recolhe sozinho; a sua escolha fica lembrada.
+Barra superior: nome da área e o botão de ajuda daquela área.
+Barra de menus: Arquivo, Exibir e Ajuda (Ctrl+Q sai, F11 alterna tela cheia).
+Barra de status, embaixo: mostra “Pronto” ou a operação em andamento.
+Início: tela de boas-vindas com um cartão para cada área.
+O aplicativo reabre na última área usada, no mesmo tamanho e lugar da tela.
+Há uma tela de abertura com o logotipo enquanto a janela é preparada.
+Para ter o ícone na Área de Trabalho, execute CRIAR_ATALHO.bat uma vez.
+ABRIR.bat e o atalho abrem a janela sem a tela preta de console.
+Atalhos: Ctrl+0 Início, Ctrl+1 Vacinas, Ctrl+2 Encanta Cliente.
+
+NOVIDADES DA INTERFACE (2.3)
+Início: saudação com data e relógio, números do dia (clicáveis), passo a passo
+de cada área, lista de conferência antes de imprimir e planilhas recentes.
+Ctrl+K: busca de ações, vacinas e produtos. Ctrl+F: vai para a busca da área.
+Vacinas e Encanta Cliente: indicadores clicáveis, filtros, ordenação ao clicar
+no título da coluna (só a exibição; a ordem de impressão não muda), menu com o
+botão direito, Espaço marca ou desmarca, e clique na prévia para ampliar.
+Avisos rápidos aparecem no canto quando uma planilha é carregada ou as
+etiquetas ficam prontas. A arte, os preços e o ZPL não foram alterados.
+
+COMEÇAR OU ATUALIZAR
+1. Feche as versões anteriores dos aplicativos.
+2. Extraia TODO o ZIP para uma pasta. Não execute dentro do ZIP.
+3. Execute ABRIR.bat, INICIAR.cmd ou Central_Etiquetas.pyw na mesma pasta.
+   O programa principal é central_etiquetas.py (também aberto por central etiquetas.pyw).
+4. Se faltar uma dependência, o instalador único verifica as duas áreas.
+   Você também pode executar INSTALAR_TUDO.bat manualmente.
+   São necessários Python 3.10+ com Tcl/Tk, Pillow, openpyxl e xlrd.
+   O instalador usa internet para as bibliotecas. Se faltar Python, ele indica
+   o instalador oficial. Também reconhece o Python particular do Encanta Cliente.
+
+AS DUAS ABAS
+Vacinas: abre o editor e a impressão de etiquetas de vacinas.
+Encanta Cliente: abre o aplicativo de ofertas, combos, leve/pague e descontos.
+Clique no item do menu lateral para alternar. Atalhos: Ctrl+1 para Vacinas,
+Ctrl+2 para Encanta Cliente. A última área utilizada é lembrada na próxima abertura.
+As duas interfaces ficam carregadas. Trocar de aba preserva os produtos,
+marcações, campos em edição, configurações e prévias da sessão atual.
+É possível alternar enquanto uma operação está em andamento. Para fechar a
+central, aguarde o término das operações das duas áreas.
+
+ENCANTA CLIENTE
+Use Importar planilha, Gerar etiquetas e Imprimir etiquetas, como no aplicativo
+enviado. Permanecem a busca, a edição, os modelos com/sem logotipo, os combos,
+leve/pague, segunda unidade e ofertas, as cópias e a regra das ofertas vencidas.
+A área mantém seus tamanhos em centímetros, a escala da arte, os ajustes,
+o diálogo com opções antes de imprimir, o teste de uma etiqueta, ZPL e PNGs.
+O padrão do arquivo recebido é 12 × 6 cm, com tamanhos personalizáveis.
+A resolução, a rotação para a bobina e as opções do driver continuam próprias
+do Encanta Cliente. O motor de preços, dados e desenho da etiqueta foi mantido.
+As preferências anteriores de impressora, medidas e logotipo são recuperadas.
+Como no aplicativo recebido, em uma nova sessão importe a planilha de ofertas.
+Durante a sessão, voltar da aba Vacinas não exige importar nem gerar novamente.
+Em telas menores, os cartões ficam empilhados e os controles passam de linha.
+Use a rolagem da área para alcançar a lista, a prévia e os comandos inferiores.
+Ajuda detalhada: Encanta_Cliente/COMO_USAR.html e Encanta_Cliente/LEIA_PRIMEIRO.txt.
+
+VACINAS
+Continuam disponíveis a importação XLSX, XLS, ODS e CSV, a associação de colunas,
+a edição, a divisão por lote, as duas vias, a prévia e os arquivos ZPL e JSON.
+O preenchimento de fabricante, lote, fabricação, validade e conferência continua
+OPCIONAL por padrão. Só há bloqueio por campos ausentes se você marcar
+“Exigir dados completos para imprimir” em Medidas e impressão.
+O tamanho da Arial, o negrito e a orientação Horizontal/Vertical são editáveis.
+O botão Modelo da foto aplica a disposição completa da referência enviada.
+A área recupera o último preenchimento salvo pelo aplicativo de vacinas anterior.
+Se ainda não houver preenchimento, abre a lista fornecida com o pacote.
+Você pode importar qualquer outra planilha usando Abrir planilha.
+Ajuda detalhada: AJUDA_VACINAS.txt. A conferência da planilha e as prévias também
+continuam incluídas nos arquivos CONFERENCIA_ETIQUETA.txt e CONFERENCIA_DADOS.csv.
+
+MEDIDAS E IMPRESSORA
+Cada aba mantém suas medidas, sua impressora e suas opções de impressão.
+Alterar o tamanho no Encanta Cliente não altera a etiqueta de vacinas.
+No Encanta Cliente, as medidas são mostradas em cm. Nas Vacinas, escolha entre
+cada adesivo 40 × 25 mm em duas colunas ou o par inteiro de 40 × 25 mm.
+O Modelo da foto das vacinas usa o par inteiro com os textos girados.
+Confira a bobina correspondente à área escolhida e use o teste de uma etiqueta
+ou de um par antes de imprimir o lote. O envio à fila não confirma a saída física.
+
+DADOS ANTERIORES
+A central reutiliza as pastas locais já usadas pelos dois aplicativos:
+- EncantaCliente: preferências do Encanta Cliente.
+- EtiquetasVacinasZT231: preenchimento, ajustes e logotipo das vacinas.
+As preferências da navegação da central ficam em CentralEtiquetasFarmaLider.
+No Windows, essas pastas ficam dentro de LOCALAPPDATA, na conta do usuário.
+Nenhuma planilha original é modificada pela integração.
+Para levar o preenchimento das vacinas a outro PC, use Salvar preenchimento
+na aba Vacinas e depois Abrir preenchimento no computador de destino.
+
+ABERTURA E PASTAS
+A entrada principal deste pacote é ABRIR.bat ou Central_Etiquetas.pyw na pasta externa.
+A pasta Encanta_Cliente contém o módulo e o material original de ofertas.
+Mantenha todas as pastas junto dos scripts, incluindo assets, recursos e planilhas.
+Não é necessário abrir os dois aplicativos separadamente para usar a central.
+Os atalhos INICIAR.cmd e encanta_cliente.py/.pyw dentro de Encanta_Cliente
+também abrem a central completa, com as duas abas. Há uma única instalação.
+O ambiente virtual antigo incluído no RAR não é reutilizado ou distribuído.
+
+ARQUIVO ENCANTA CLIENTE CONFERIDO
+Esta atualização foi conferida com Mecânicas farmacia Encanta Cliente.rar.
+Os dados, imagens, logotipo e modelos da planilha ISDIN foram comparados com
+o arquivo recebido. A central mantém também o suporte já existente à HYPERA,
+a abreviações L3P2/L4P3/L5P4/L6P5 e à conferência de preços contraditórios.
+
+VERIFICAÇÃO
+Foram conferidas as regras de dados, preços, combos, medidas, estoque e fontes
+que já existiam. Também foram verificadas a janela única, a troca repetida de
+abas sem perder dados/prévias, o salvamento e a reabertura das preferências.
+A interface foi exercitada em display virtual Linux, em vários tamanhos de
+janela e com escala ampliada. Os dois botões de impressão foram verificados
+com filas simuladas, preservando as medidas de cada módulo.
+Não houve impressão física na Zebra nem execução em uma sessão de Windows aqui.

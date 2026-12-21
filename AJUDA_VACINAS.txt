@@ -1,0 +1,160 @@
+ETIQUETAS DE VACINAS — FARMALÍDER
+Zebra ZT231 / 203 dpi — versão 1.3
+
+PREENCHIMENTO OPCIONAL
+Lote, fabricante, fabricação, validade, DATA, ASS. e a marcação de conferência
+podem ficar em branco. O padrão permite imprimir sem completar esses campos.
+O programa mostra os campos vazios, mas não abre o bloqueio por dados ausentes.
+Em Medidas e impressão, “Exigir dados completos para imprimir” começa desmarcado.
+Marque essa opção somente se você quiser bloquear etiquetas incompletas.
+A escolha fica salva. Preenchimentos das versões anteriores também começam com
+o preenchimento opcional se ainda não tiverem essa configuração.
+As linhas precisam de identificação, quantidade positiva e seleção para imprimir.
+Datas preenchidas devem ser válidas. Erros de fórmula e texto que ultrapasse a
+etiqueta continuam sendo sinalizados para você corrigir ou deixar o campo vazio.
+
+COMEÇAR OU ATUALIZAR NO WINDOWS
+1. Feche a versão anterior e extraia TODO o ZIP. Não execute dentro do ZIP.
+2. Execute ABRIR.bat. Se faltar alguma dependência, o instalador é iniciado.
+   INSTALAR_TUDO.bat também pode ser executado manualmente.
+   São necessários Python 3.10+ com Tcl/Tk, Pillow e xlrd. O instalador usa internet.
+   Não precisa instalar Excel nem LibreOffice para ler os formatos suportados.
+3. O último preenchimento deste computador é recuperado. Os dados são preservados.
+   O antigo modelo Automático passa a Completo, exibindo fabricante e fabricação.
+   Escolhas explícitas dos modelos anteriores continuam disponíveis no seletor.
+4. Abra a planilha, selecione a aba e confira a associação das colunas.
+5. Selecione uma linha e edite o que desejar. Aplicar edição salva a alteração.
+6. Confirme bobina e impressora em Medidas e impressão.
+7. Use Teste de alinhamento (1 par), depois Prévia do lote e Imprimir lote marcado.
+
+IMPORTAR ARQUIVOS COM QUALQUER NOME
+O nome do arquivo e o nome da aba não determinam o conteúdo das etiquetas.
+São aceitos:
+- Excel: XLSX, XLSM, XLTX, XLTM e XLS antigo.
+- LibreOffice / OpenDocument: ODS, OTS e FODS.
+- Dados de texto: CSV, TSV e TXT delimitado.
+- Também são reconhecidos SpreadsheetML XML 2003 e tabelas HTML de exportações,
+  inclusive quando esses formatos foram salvos com a extensão XLS.
+O programa detecta o conteúdo real de arquivos Excel/ODS, mesmo com outro nome.
+Não executa macros, não recalcula fórmulas e não altera o arquivo original.
+Fórmulas usam o resultado salvo pelo Excel/LibreOffice; se não houver resultado,
+a célula fica sinalizada. Abra, recalcule e salve o arquivo de origem se necessário.
+Arquivos protegidos por senha precisam ser salvos sem senha para importar.
+XLSB, Numbers, PDF e imagens precisam ser exportados como XLSX, ODS ou CSV.
+
+ASSOCIAR COLUNAS
+O importador procura cabeçalhos como Nome, Produto, Descrição, Quantidade,
+Fabricante, Laboratório, Fabricação, Validade e Lote. Aceita acentos e várias
+abreviações, além de nomes comuns em inglês e espanhol.
+Os campos podem estar em qualquer ordem. Cabeçalhos são procurados nas primeiras
+500 linhas com conteúdo. Para outros casos, indique a linha manualmente.
+1. Escolha a aba/tabela. Elas são importadas separadamente, sem somar estoques.
+2. Informe a linha do cabeçalho. Use 0 se o arquivo não tiver cabeçalho.
+3. Informe a primeira e, se necessário, a última linha dos dados; 0 no fim lê até
+   a última linha. Isso permite importar só uma tabela de uma aba maior.
+4. Use Reidentificar colunas ao mudar a linha do cabeçalho.
+5. Confira os seletores de cada campo. Letras A, B, C etc. distinguem as colunas.
+   Escolha Nome ou Descrição para identificar os produtos. Os demais são opcionais.
+   “Não informado nesta planilha” deixa o campo vazio.
+6. Confira a amostra e clique em Importar a aba com estas colunas.
+FAB. e DATA sozinhos não são adivinhados: FAB. pode significar fabricante ou
+fabricação. Se houver duas colunas com o mesmo título, escolha qual utilizar.
+Quantidade ausente começa em zero, desmarcada. O programa não presume 1 unidade.
+Se uma descrição contiver um fabricante, ele pode ser sugerido a partir desse
+texto. Uma coluna explícita Fabricante prevalece sobre a sugestão; divergências
+ficam anotadas. Não há pesquisa automática de lote/fabricação por nome da vacina.
+Em CSV/TXT, o separador é reconhecido e também pode ser escolhido manualmente.
+São aceitos ponto e vírgula, vírgula, tabulação e barra vertical, com UTF-8,
+UTF-16 com BOM ou Windows-1252. Códigos de texto preservam zeros à esquerda.
+Se a quantidade em texto tiver um separador ambíguo, como 1.000, informe o inteiro
+sem separador de milhar. Números armazenados como números no Excel não têm essa dúvida.
+Antes de substituir os dados ao importar, uma cópia do preenchimento anterior é
+salva como antes_da_ultima_importacao.json na pasta local de dados do aplicativo.
+É possível recuperá-la pelo comando Abrir preenchimento.
+
+MODELO COMPLETO DA ETIQUETA
+Segue a disposição da imagem enviada: logotipo, cidade, VACINA, FABRICANTE,
+FAB. e VAL. na mesma linha, LOTE, DATA e ASS. Nas duas vias, a ordem é a mesma.
+A cidade usa texto menor, como na referência. O complemento, quando preenchido,
+ganha uma linha própria: não substitui o fabricante nem a data de fabricação.
+Os modelos anteriores continuam no seletor Organização dos campos. A escolha
+“Complemento + fabricante” reproduz o modelo BEXSERO antigo, que não mostra
+fabricação. Use Completo para exibir todos os campos.
+
+BOTÃO MODELO DA FOTO
+Aplica a disposição completa, Arial 5 pt em negrito, conteúdo girado em 90 graus,
+contorno único e a opção PAR INTEIRO 40 × 25 mm: duas metades de 20 × 25 mm.
+Esse botão altera a apresentação; não copia PFIZER, lote, fabricação ou validade
+da foto para os produtos da planilha. Os dados preenchidos são preservados.
+Se cada adesivo da sua bobina medir 40 × 25 mm, escolha “Cada adesivo” nas medidas;
+o par ocupará 80 mm + espaço central. Ambas as medidas permanecem disponíveis.
+Nas duas configurações, você pode escolher Horizontal ou Vertical para os textos.
+Uma fonte maior ou um nome longo pode exigir reduzir o tamanho escolhido.
+O programa não deforma letras, não abrevia lotes e não reduz a fonte sem avisar.
+
+FONTE, TELA E PRÉVIA
+Arial regular 5 pontos é o padrão, com tamanho editável de 2 a 24 pt e opção Negrito.
+O botão Modelo da foto ativa o negrito; você pode desmarcá-lo novamente.
+Use Tamanho (pt), digite por exemplo 5,5 e confirme com Enter ou Aplicar fonte.
+O tamanho fica salvo com os dados, as medidas e a orientação.
+A Arial instalada no Windows é utilizada. Se não estiver disponível, o programa
+informa a alternativa DejaVu Sans, incluída no pacote. Não é Arial Rounded.
+Os PNGs de demonstração foram gerados com essa alternativa no ambiente de teste.
+A janela se ajusta à área útil do monitor e inicia maximizada no Windows.
+Em telas menores, os cartões ficam empilhados e o conteúdo longo tem rolagem.
+O menu Arquivos reúne os comandos em janelas compactas.
+A prévia preserva a proporção e utiliza os mesmos pixels enviados à Zebra.
+O tamanho físico da fonte e da etiqueta independe da resolução da tela.
+A janela Prévia do lote também pode ser redimensionada e salvar um PNG.
+
+DUAS VIAS E QUANTIDADE
+QTD significa unidades. O padrão 2 vias por unidade transforma QTD 3 em 6 adesivos,
+organizados em 3 pares iguais. Em 1 via, QTD 3 gera 3 adesivos; a última coluna
+pode ficar vazia. O total aparece na tela antes da impressão.
+Dividir por lote distribui uma linha entre lotes sem aumentar o total de unidades.
+A nova linha começa com lote e fabricação vazios, editáveis e opcionais.
+Não há exclusão automática por validade nem combinação automática de abas.
+
+CONFERÊNCIA DA PLANILHA RECEBIDA
+Veja CONFERENCIA_ETIQUETA.txt e CONFERENCIA_DADOS.csv, incluídos neste pacote.
+A lista de vacinas está em Table 1: 31 linhas, 30 identificadas e 157 unidades
+nas 23 linhas identificadas com estoque. Sete linhas têm quantidade vazia.
+A linha 10 tem QTD 1 e validade, mas não identifica o produto: fica desmarcada.
+A planilha não fornece colunas de lote ou fabricação. Esses campos ficam vazios.
+M-M-R II não tem fabricante identificável na descrição. Há grafias a conferir
+nos fabricantes extraídos de outras descrições. Eles continuam editáveis.
+PREVENAR 20: validade 06/27 na planilha, diferente de 09/27 na nova foto.
+AREXVY: 11/26 na planilha, diferente de 12/26 na foto anterior.
+BEXSERO: 08/28 na planilha, diferente de 05/28 na foto anterior.
+São mantidas as validades da planilha. As imagens orientam a apresentação.
+Nenhum lote ou fabricação das fotos foi associado automaticamente ao estoque.
+
+SALVAR E IMPRIMIR
+Salvar preenchimento grava os dados e as configurações em JSON. Abrir
+preenchimento recupera o arquivo em outro computador. Há salvamento automático.
+Exportar conferência CSV gera uma lista de dados e campos vazios, sem bloquear.
+Exportar ZPL gera o arquivo para uma impressora que entenda ZPL.
+USB: instale a Zebra no Windows e escolha a fila correta no aplicativo.
+Rede: escolha Rede TCP/IP e informe o IP da impressora (porta padrão 9100).
+O ZPL usa 8 pontos/mm, sem ampliação pelo driver. Calibre a mídia na impressora.
+O aviso de envio confirma a fila/rede; o alinhamento físico depende da sua bobina.
+Se houver erro após começar o envio, confira a fila antes de reenviar o lote.
+
+REFERÊNCIA DO SCRIPT ANTERIOR
+encanta_cliente.py é um iniciador que importa app.preparacao e app.interface.
+Esses módulos não foram enviados. Este aplicativo é independente.
+
+VERIFICAÇÕES
+Leitura real da planilha recebida e arquivos XLS, ODS, FODS, CSV, TSV, XML e HTML;
+zeros à esquerda, datas, colunas manuais, quantidades, campos opcionais, sessões,
+contagem de vias, ZPL e preservação dos dados. Interface Tk verificada em display
+virtual Linux, com janelas de vários tamanhos, escala ampliada e fila simulada.
+Não houve impressão física em Zebra nem execução em uma sessão de Windows aqui.
+
+REFERÊNCIAS TÉCNICAS
+https://www.zebra.com/us/en/products/spec-sheets/printers/industrial/zt231.html
+https://learn.microsoft.com/en-us/windows/win32/printdocs/writeprinter
+https://xlrd.readthedocs.io/en/latest/api.html
+https://docs.oasis-open.org/office/OpenDocument/v1.3/OpenDocument-v1.3-part3-schema.html
+https://docs.python.org/3/library/csv.html
+https://www.python.org/downloads/windows/

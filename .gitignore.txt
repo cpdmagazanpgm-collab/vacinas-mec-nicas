@@ -1,0 +1,18 @@
+# Ambiente virtual
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Arquivos confidenciais
+.env
+.env.*
+
+# Logs e temporários
+*.log
+*.tmp
+Thumbs.db
+.DS_Store

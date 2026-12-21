@@ -1,0 +1,62 @@
+CONFERÊNCIA DA PLANILHA E DO MODELO DE ETIQUETA
+
+A etiqueta enviada contém: logotipo, cidade, VACINA, FABRICANTE, FAB., VAL.,
+LOTE, DATA com separadores e ASS. O modelo completo preserva todos esses campos.
+Quando houver complemento, ele ganha uma linha própria.
+
+O QUE PODE SER PREENCHIDO A PARTIR DO ARQUIVO RECEBIDO
+Nome: extraído da descrição, editável.
+Fabricante: não há coluna própria; o aplicativo sugere o texto identificável
+na descrição. No M-M-R II, linha 14, não foi identificado um fabricante.
+Fabricação e lote: não há colunas correspondentes nem valores associados.
+Validade: lida da coluna E e convertida para MM/AA.
+DATA e ASS.: não fornecidas; ficam disponíveis para preencher ou escrever à mão.
+RMS, EAN e QTD são usados para identificar e organizar o estoque; a referência
+não os imprime como campos adicionais dentro da etiqueta.
+
+COMPARAÇÃO COM A FOTO DO PREVENAR 20
+Campo         Foto enviada             Planilha, Table 1, linha 19
+Vacina        PREVENAR 20              PREVENAR 20
+Fabricante    PFIZER                   PFIZER na descrição
+Fabricação    08/25                    Não informada
+Validade      09/27                    06/27
+Lote          ML0119                   Não informado
+Quantidade    Não informada na foto    27 unidades
+
+O lote e as datas de uma foto não foram copiados para a linha da planilha.
+O fabricante PFIZER e a validade 06/27 usados na prévia vêm da descrição e
+da validade dessa linha. Fabricação e lote permanecem em branco.
+Nas referências anteriores também há diferenças: AREXVY 12/26 na foto versus
+11/26 na planilha; BEXSERO 05/28 na foto versus 08/28 na planilha.
+
+ESTOQUE E LINHAS PARA CONFERIR
+Table 1: 31 linhas de dados; 30 identificadas; 23 identificadas com estoque.
+Total identificado e marcado: 157 unidades. Com duas vias: 314 adesivos,
+organizados em 157 pares. Com uma via: 157 adesivos, em 79 fileiras.
+Sete linhas com QTD vazia começam em zero e desmarcadas.
+Linha 10: QTD 1 e validade 10/27, sem identificação; não foi atribuída a outra vacina.
+As linhas BEYFORTUS com o mesmo RMS foram mantidas separadas, com suas próprias
+quantidades e validades. Abas diferentes não tiveram seus estoques somados.
+Table 3 contém principalmente testes. Table 2 e Table 4 precisam de associação
+manual de colunas e conferência da identificação antes de usar seus dados.
+
+CAMPOS AUSENTES NAS 23 LINHAS IDENTIFICADAS COM ESTOQUE
+Fabricante: 1 linha(s).
+Fabricação: 23 linha(s).
+Lote: 23 linha(s).
+Validade: 0 linha(s).
+
+GRAFIAS DO FABRICANTE PARA CONFERIR
+ABRYSVO, linha 2: PZIFER na descrição.
+INFLUVAC TETRA, linha 13: ABBOT na descrição.
+PROQUAD, linha 21: MDS na descrição; quantidade vazia, inicialmente desmarcada.
+Os textos originais são mantidos e sinalizados. Confira e edite a grafia desejada.
+Os fabricantes sugeridos a partir da descrição não são uma verificação de bula
+ou da embalagem de cada lote. A planilha original permanece sem alterações.
+
+PREENCHIMENTO OPCIONAL
+O padrão permite imprimir com fabricante, fabricação, validade e lote vazios,
+sem marcar a conferência. Os espaços são mantidos na etiqueta.
+A opção Exigir dados completos para imprimir fica desmarcada por padrão.
+Somente se você ativá-la haverá bloqueio por esses dados ausentes.
+Quantidade positiva e identificação são necessárias para saber o que imprimir.

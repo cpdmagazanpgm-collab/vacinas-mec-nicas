@@ -1,0 +1,175 @@
+NESTE PACOTE UNIFICADO — CENTRAL 2.1
+Abra ABRIR.bat ou Central_Etiquetas.pyw na pasta principal.
+As abas Vacinas e Encanta Cliente ficam na mesma janela.
+Os atalhos antigos desta pasta também abrem a central.
+A instalação usa o INSTALAR_TUDO.bat da pasta principal.
+As instruções de ofertas abaixo continuam válidas dentro da aba Encanta Cliente.
+
+ENCANTA CLIENTE — ETIQUETAS 12 × 6 CM, COM TAMANHO AJUSTÁVEL
+
+1. Extraia o ZIP inteiro para uma pasta, por exemplo Documentos\Encanta_Cliente.
+2. Execute INSTALAR_TUDO.bat com internet. Ele prepara Python, Tcl/Tk,
+   pip, Pillow e openpyxl e abre o aplicativo ao concluir.
+   Se não houver Python compatível, baixa o instalador oficial do Python 3.13.16.
+3. Instale o driver da Zebra ZT231 e confira se ela aparece nas impressoras do Windows.
+4. Nas próximas vezes, abra INICIAR.cmd. O aplicativo funciona sem internet
+   depois que as dependências estão instaladas.
+5. Clique em Importar planilha. As suas planilhas ISDIN e HYPERA são reconhecidas automaticamente.
+6. Confira Tamanho: 12 × 6 cm e Arte: 100%, ou escolha outra medida.
+   Clique em Gerar etiquetas. Confira produtos, preços, combos e validade nas prévias.
+7. Clique em Testar 1 etiqueta. Aparecem as opções antes do envio.
+8. Confira o teste e clique em 3 Imprimir etiquetas no topo, depois em Imprimir lote.
+
+MEDIDA E POSIÇÃO DO ROLO
+Padrão atualizado: 12 × 6 cm (120 × 60 mm), na posição de leitura.
+Na ZT231: rolo com 60 mm de largura e 120 mm no sentido de avanço.
+Automático gira a arte em 90° nesse tamanho para caber na impressora.
+Tamanhos prontos: 12 × 6 cm, 13 × 7 cm e 5,5 × 3,5 cm.
+Personalizado permite digitar largura e altura em centímetros, com vírgula ou ponto.
+Para medidas até 10,4 cm na largura, Automático imprime sem giro.
+Você também pode escolher 0°, 90°, 180° ou 270° antes de imprimir.
+O resumo mostra a largura do rolo e o comprimento de avanço para a opção escolhida.
+A ZT231 imprime até 104 mm de largura e aceita mídia até 114 mm.
+O suporte/papel de fundo do rolo também precisa caber na impressora.
+
+BORDA E REDUÇÃO DA ARTE
+O retângulo preto acompanha o tamanho do papel, com margem uniforme de 1 mm.
+Margem extra, em Ajustes, acrescenta espaço nas quatro bordas.
+Arte 100% encaixa o conteúdo dentro do quadro sem distorcer sua proporção.
+Arte 80% reduz o conteúdo e deixa mais espaço branco, mantendo o mesmo papel e quadro.
+Você pode escolher de 25% a 100%. Percentuais menores reduzem também o texto.
+Mudar o tamanho do papel altera a medida enviada à impressora; mudar Arte altera só o conteúdo.
+Tamanho e escala podem ser escolhidos na tela principal ou na tela antes de imprimir.
+Alterações na tela principal exigem Gerar etiquetas novamente.
+Na tela antes da impressão, a prévia muda imediatamente e o lote é gerado na nova medida antes do envio.
+
+ANTES DE IMPRIMIR
+Escolha o modelo com logotipo ou sem logotipo, conforme suas duas imagens.
+Confira 203 dpi ou 300 dpi de acordo com a cabeça de impressão instalada.
+O aplicativo tenta reconhecer a resolução do driver. Se não conseguir, confira no equipamento.
+O modo Zebra ZPL imprime diretamente pela fila do Windows.
+O modo Driver Windows requer um driver que aceite o tamanho selecionado.
+Para 12 × 6 cm com giro de 90°, o formato do driver é 60 × 120 mm, em escala 100%.
+A tela antes da impressão permite escolher mídia configurada na impressora,
+intervalo entre etiquetas (GAP), marca preta ou contínua, além do sentido da arte.
+Prefira "Configurada na impressora" quando a Zebra já está calibrada para o seu rolo.
+Calibre o sensor na própria Zebra ao trocar o tipo ou tamanho do rolo.
+Não alteramos a intensidade, o ribbon, a velocidade nem o método térmico pelo aplicativo.
+Use as configurações adequadas ao papel e ribbon já instalados.
+
+RECONHECIMENTO AUTOMÁTICO
+Lê Excel .xlsx/.xlsm e CSV/TSV. Macros não são executadas.
+Lê todas as abas com cabeçalho de produtos compatível.
+Ignora linhas vazias e os cabeçalhos repetidos da planilha enviada.
+CÓDIGO: código embaixo do título. EAN é preservado e pode servir como código se CÓDIGO faltar.
+DESCRIÇÃO: título do produto.
+PV ATUAL: valor unitário fora do combo.
+COMBO: total da promoção. Este valor tem prioridade e não é substituído por UNIDADE × quantidade.
+UNIDADE: valor por unidade do combo, no texto "POR R$ ... CADA", conforme a planilha.
+SOLICITAÇÃO FORNECEDOR: identifica descontos na 2ª unidade, leve/pague e rebaixa.
+PREÇO REBAIXA: preço promocional na oferta unitária. Quando contém texto de combo, ajuda a reconhecer quantidades.
+PERÍODO INÍCIO / PERÍODO FINAL: início e fim da oferta.
+VALIDADE: não é usada como fim da oferta, pois nessa planilha se refere ao produto.
+ETIQUETAS (opcional): quantidade de cópias daquele produto, padrão 1.
+Não confunde o número de unidades do combo com o número de etiquetas.
+
+COMBOS DE 2, 3, 4, 5 OU 6 UNIDADES
+L3P2 = leve 3 e pague 2; L4P3 = leve 4 e pague 3.
+L5P4 = leve 5 e pague 4; L6P5 = leve 6 e pague 5.
+Reconhece essas abreviações, inclusive com espaços ou (%), e o texto LEVE ... PAGUE ...
+Reconhece também combos comuns: LEVE 2/3/4/5/6 UNIDADES POR ..., sem inventar uma quantidade paga.
+Na etiqueta, o quadro de preço muda para LEVE 3/4/5/6 POR APENAS conforme a linha.
+Leve/pague aparece à esquerda, com as duas quantidades e, se fornecido na coluna UNIDADE,
+o preço por unidade do combo. Textos e fontes se ajustam ao espaço disponível.
+O total COMBO fornecido na planilha é preservado. Quando falta em leve/pague,
+calcula o total como PV ATUAL × quantidade paga.
+Se as colunas e o texto informarem quantidades diferentes, a linha aparece no Relatório.
+Valores por unidade que não conferem com o total, além do arredondamento, também são sinalizados.
+Sua planilha HYPERA tem 26 produtos: 15 combos de duas unidades,
+3 leve 3/pague 2, 4 leve 4/pague 3, 3 leve 5/pague 4 e 1 leve 6/pague 5.
+Exemplos desses 26 produtos estão em exemplos\HYPERA.
+
+VALORES E ARREDONDAMENTO
+Preserva o preço total do combo e o preço por unidade fornecidos.
+Os preços são apresentados com duas casas decimais, arredondamento em centavos.
+Exemplo: 173,826 vira 173,83 e 86,913 vira 86,91.
+Por causa do arredondamento, o preço por unidade × quantidade pode diferir
+do combo em um centavo. O total COMBO continua sendo o valor da planilha.
+Em leve/pague, quando o total não existe na planilha, calcula preço unitário × quantidade paga.
+Em desconto na 2ª unidade, quando o total falta, calcula o combo com o desconto informado.
+Promoções desconhecidas ou dados contraditórios aparecem no Relatório. Não inventa preços ou datas.
+Fórmulas precisam ter o resultado salvo no Excel/LibreOffice. Se faltar, a linha aparece no Relatório.
+O aplicativo não grava alterações na planilha original.
+Editar produto altera somente a etiqueta carregada nesta sessão.
+
+DATAS E MARCAÇÕES
+Ofertas vencidas são excluídas por padrão na geração. A data final é inclusiva.
+Para imprimir vencidas intencionalmente, marque o produto e marque Permitir vencidas.
+Ofertas programadas podem ser preparadas antecipadamente; aparecem como Programada.
+A busca filtra a lista, mas não altera os produtos marcados para o lote.
+Alterações em seleção, cópias, produto, resolução, logo ou margens exigem gerar novamente.
+A quantidade de cada linha é multiplicada pelo campo Cópias por etiqueta.
+
+ARQUIVOS DO PACOTE
+INSTALAR_TUDO.bat: instala e verifica as dependências neste computador e abre o aplicativo.
+INICIAR.cmd: abre o aplicativo e prepara as dependências na primeira execução.
+encanta_cliente.py / app: código Python do aplicativo.
+planilhas\ISDIN_OUTUBRO_ORIGINAL.xlsx: cópia da sua planilha ISDIN, sem alterar os dados.
+planilhas\HYPERA_OUTUBRO_ORIGINAL.xlsx: cópia da sua planilha HYPERA, sem alterar os dados.
+planilhas\MODELO_ENCANTA_CLIENTE.xlsx: modelo simplificado com os mesmos 14 produtos.
+exemplos: imagens das etiquetas geradas e CSV com os dois exemplos visuais que você enviou.
+COMO_USAR.html: guia visual que pode ser aberto no navegador.
+TESTAR.cmd / testes: testes de importação, preços, datas e arquivos ZPL.
+VALIDACAO.txt: verificações realizadas e limites de teste.
+
+SE A IMPRESSORA NÃO APARECER
+Ligue a Zebra e confira o cabo USB ou conexão de rede.
+Confira se ela aparece em Configurações do Windows > Bluetooth e dispositivos > Impressoras e scanners.
+Instale o driver oficial do modelo e clique em Atualizar no aplicativo.
+O aplicativo reconhece impressoras já instaladas no Windows, inclusive conexões de rede já cadastradas.
+Ele não instala drivers nem procura impressoras não cadastradas na rede.
+Suporte oficial: https://www.zebra.com/us/en/support-downloads/printers/industrial/zt231.html
+
+SE O PAPEL AVANÇAR ERRADO OU A ARTE CORTAR
+Confira o tamanho selecionado e o resumo do rolo na tela antes de imprimir.
+Para 12 × 6 cm com Automático, confira papel 60 × 120 mm.
+Confira 203/300 dpi e a calibração da mídia na Zebra.
+Use primeiro a opção Configurada na impressora quando ela já está calibrada.
+O modo ZPL usa tamanho real, sem "Ajustar à página".
+Ajustes permite margem extra e pequenos deslocamentos, com validação de recorte.
+Envio à fila confirma que o Windows recebeu os dados; confira a impressão física.
+Se um lote falhar no meio, confira a fila e o que já saiu antes de reenviar, para evitar duplicatas.
+
+SE A IMPRESSÃO SAIR GRANDE
+Escolha a medida real do papel em Tamanho. O padrão agora é 12 × 6 cm.
+Confira a resolução no equipamento: selecione 203 dpi para cabeça de 203,
+ou 300 dpi para cabeça de 300. Resolução errada pode alterar o tamanho físico no modo ZPL.
+No modo Driver Windows, use o formato mostrado no resumo e escala 100% no driver.
+Para reduzir apenas o desenho dentro do papel, use Arte 90% ou 80% e confira a prévia.
+Use Testar 1 etiqueta antes de imprimir o lote todo.
+
+Configurações e logs: %LOCALAPPDATA%\EncantaCliente.
+Não envia sua planilha para a internet. A instalação inicial baixa apenas as dependências do Python.
+
+USAR EM OUTRO PC OU CORRIGIR "NO MODULE NAMED OPENPYXL"
+Copie o ZIP inteiro e extraia em uma pasta sua no outro computador.
+Execute INSTALAR_TUDO.bat na mesma pasta de encanta_cliente.py, com internet.
+Não precisa abrir o terminal nem executar pip manualmente.
+O instalador usa o mesmo Python preparado para instalar as bibliotecas e abrir o app.
+Ele pode ser executado novamente para concluir uma instalação que falhou.
+Um ambiente inválido ou copiado de outro PC é preservado em .venv_anterior_... e recriado.
+O Python instalado automaticamente fica na sua pasta de usuário; não exige instalação para todos.
+Abrir o arquivo Python diretamente também aciona a preparação se as bibliotecas faltarem.
+O BAT separado funciona também com o pacote anterior, na pasta do aplicativo.
+Relatório de instalação: %LOCALAPPDATA%\EncantaCliente\instalacao.log.
+Se o computador bloquear downloads ou instalação, o BAT informa a etapa e conserva o relatório.
+O driver da Zebra é instalado separadamente pelo instalador oficial do fabricante.
+Windows 10/11 recomendado. Depois de instalar o driver, clique em Atualizar impressoras no app.
+Para preparar sem abrir: INSTALAR_TUDO.bat --somente-instalar.
+
+BASE TÉCNICA
+Zebra ZT231: https://www.zebra.com/us/en/products/spec-sheets/printers/industrial/zt231.html
+ZPL ^GF: https://docs.zebra.com/us/en/printers/software/zpl-pg/c-zpl-zpl-commands/r-zpl-gf.html
+ZPL ^MN: https://docs.zebra.com/us/en/printers/software/zpl-pg/c-zpl-zpl-commands/r-zpl-mn.html
+Windows RAW: https://learn.microsoft.com/en-us/windows/win32/printdocs/sending-data-directly-to-a-printer
+Impressoras do Windows: https://learn.microsoft.com/en-us/windows/win32/printdocs/enumprinters

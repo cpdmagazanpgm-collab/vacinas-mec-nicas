@@ -1,0 +1,29 @@
+CENTRAL DE ETIQUETAS 2.1 — VERIFICAÇÃO DA UNIFICAÇÃO
+Preparação: 21/10/2026
+
+Uma janela com duas abas: Vacinas e Encanta Cliente.
+Entrada principal: ABRIR.bat, INICIAR.cmd ou Central_Etiquetas.pyw.
+Os atalhos antigos do Encanta Cliente também abrem a central completa.
+
+ARQUIVO RECEBIDO
+Mecânicas farmacia Encanta Cliente.rar foi extraído e comparado com os módulos.
+As planilhas, o logotipo e os exemplos desse arquivo foram preservados.
+Os 14 produtos ISDIN, nas duas planilhas fornecidas, mantêm os mesmos dados.
+112 comparações de desenho e ZPL passaram: 203/300 dpi, com/sem logotipo.
+O suporte anterior às mecânicas HYPERA também continua disponível.
+A instalação antiga de Python que veio no RAR não é necessária; o instalador
+principal prepara um ambiente comum para as duas abas.
+
+COMPORTAMENTO VERIFICADO
+- Troca de abas repetida 24 vezes, preservando produtos, campos e prévias.
+- Recuperação do preenchimento das vacinas e das preferências ao reabrir.
+- Janela verificada em seis tamanhos, de 616 × 420 a 1820 × 960 pixels.
+- Controles também verificados com escala ampliada.
+- Diálogo de impressão do Encanta Cliente e envio simulado de ambas as áreas.
+- Medidas independentes: o tamanho de uma aba não modifica o da outra.
+- Campos opcionais de vacinas continuam opcionais por padrão.
+- A planilha original de vacinas não foi alterada.
+
+LIMITES DA VERIFICAÇÃO
+A interface foi exercitada com Tk em display virtual Linux. O envio às filas
+foi simulado. Não houve execução nativa no Windows nem impressão física na Zebra.

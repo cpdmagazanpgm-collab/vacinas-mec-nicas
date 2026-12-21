@@ -1,0 +1,115 @@
+ENCANTA CLIENTE — VALIDAÇÃO COMBOS HYPERA, 12 × 6 CM E BORDA ENQUADRADA
+Data da preparação: 10/10/2026
+
+39 testes automatizados passaram. 1 teste nativo foi pulado porque requer Windows.
+Ambiente: Python 3.12.14, Pillow 12.3.0,
+openpyxl 3.1.5, Linux.
+Os testes da interface usaram Tk real com uma tela virtual Xvfb.
+
+Verificado nesta atualização:
+- Os 26 produtos da HYPERA, todas as quantidades e preços comparados com
+  um controle independente: 15 combos de duas unidades, 3 leve 3/pague 2,
+  4 leve 4/pague 3, 3 leve 5/pague 4 e 1 leve 6/pague 5.
+- Abreviações L3P2, L4P3, L5P4, L6P5, espaços, (%), texto por extenso,
+  combos comuns de 2 a 6 unidades e quantidades de cópias independentes.
+- Totais COMBO e preços por unidade preservados, com arredondamento aceito.
+- Quantidades contraditórias, valores incoerentes e abreviações inválidas
+  geram erro de dados, sem produzir a etiqueta daquele registro.
+- Textos, preços e quantidade do quadro LEVE ... POR APENAS verificados
+  nos 26 produtos; ZPL comparado pixel a pixel em ambos os DPI e giros.
+- Todos os 26 produtos renderizados em quatro tamanhos, 203/300 dpi,
+  modelos com/sem logotipo e arte 80%, sem erro de texto que não cabe.
+- A cópia da planilha HYPERA é idêntica em bytes ao arquivo enviado.
+- Padrão 120 × 60 mm: 960 × 480 pontos em 203 dpi, 1440 × 720 em 300 dpi.
+- Impressão automática com giro de 90°: rolo 60 × 120 mm,
+  bitmap de 480 × 960 pontos em 203 dpi ou 720 × 1440 em 300 dpi.
+- Os 14 produtos da planilha nas duas resoluções, com ZPL decodificado
+  e comparado pixel a pixel com a imagem gerada.
+- Tamanhos prontos 12 × 6, 13 × 7 e 5,5 × 3,5 cm e medidas personalizadas.
+- Borda retangular ajustada ao papel, com margem uniforme de 1 mm,
+  mais a margem extra escolhida; quatro lados contínuos, em ambos os DPI,
+  quatro tamanhos, escalas 100%, 80% e 25% e margens extras 0 e 2 mm.
+- Giros 0°, 90°, 180° e 270°, com rejeição de largura incompatível.
+- Redução da arte para 80% conserva o tamanho do papel e da borda, centraliza o conteúdo
+  e reduz proporcionalmente o desenho nos 14 produtos.
+- Medidas inválidas, valores não finitos e escalas fora do limite são recusados.
+- Driver Windows recebe tamanho personalizado e escala de 100% (teste simulado).
+- Retorno de formato A4 ou ampliação pelo driver é recusado antes do envio
+  do trabalho (teste simulado).
+- Botões de impressão visíveis em janelas 900 × 580, 1000 × 650 e 1100 × 700,
+  em duas escalas de interface.
+- Tela antes de imprimir aceita tamanho e escala, atualiza a prévia e impede
+  confirmar uma medida que não cabe na impressora.
+- Ausência de impressora gera orientação sem iniciar um envio.
+- Imagens de exemplo regeneradas no padrão 12 × 6 cm.
+- Código Python compilado sem erro de sintaxe e integridade do ZIP verificada.
+
+Verificações mantidas:
+- Leitura de todos os blocos da planilha original, cabeçalhos repetidos,
+  13 combos e 1 preço rebaixado; códigos, EANs, preços e datas preservados.
+- Correspondência dos 14 produtos entre a planilha original e o modelo.
+- Arredondamento em centavos, valores brasileiros e fim inclusivo da oferta.
+- Exemplos PROBID e leve 3/pague 2 conforme os dados das imagens.
+- CSV com acentos, erros de preço e fórmulas sem resultado salvo.
+- Campos gráficos ZPL limitados a 99.999 bytes, cópias e tipos de mídia.
+- Escrita parcial e falhas do Windows Spooler, com aborto e fechamento.
+- Preparação das dependências antes de abrir a interface e uso do Python correto.
+
+Ainda depende de teste no seu computador:
+- Enumeração real das impressoras, APIs nativas do Windows e seu driver.
+- Instalação do Python/dependências pelo BAT no computador de destino.
+- Comunicação com a ZT231, resolução da cabeça, calibração, papel e ribbon.
+- Impressão física no rolo real e legibilidade da escala escolhida.
+
+Use Testar 1 etiqueta antes de Imprimir lote.
+Envio à fila confirma recebimento pelo Windows, não a saída física.
+Os arquivos ZPL inclusos são exemplos e não são enviados automaticamente.
+O exemplo DIPIRONA preserva a data vencida da imagem (18/01/2026) e é
+excluído por padrão na geração.
+
+SAÍDA DOS TESTES
+test_combo_padroes_das_imagens (test_aplicativo.DadosTests.test_combo_padroes_das_imagens) ... ok
+test_csv_acento_repeticao_e_linha_invalida (test_aplicativo.DadosTests.test_csv_acento_repeticao_e_linha_invalida) ... ok
+test_formula_sem_cache_aparece_em_relatorio (test_aplicativo.DadosTests.test_formula_sem_cache_aparece_em_relatorio) ... ok
+test_leve_pague_nao_confunde_quantidade_com_copias (test_aplicativo.DadosTests.test_leve_pague_nao_confunde_quantidade_com_copias) ... ok
+test_modelo_exportado_preserva_preco_codigo_data (test_aplicativo.DadosTests.test_modelo_exportado_preserva_preco_codigo_data) ... ok
+test_periodo_inclusive (test_aplicativo.DadosTests.test_periodo_inclusive) ... ok
+test_planilha_original_todos_os_blocos (test_aplicativo.DadosTests.test_planilha_original_todos_os_blocos) ... ok
+test_sem_validade_de_oferta_ou_combo_contraditorio (test_aplicativo.DadosTests.test_sem_validade_de_oferta_ou_combo_contraditorio) ... ok
+test_valores_brasileiros_e_arredondamento (test_aplicativo.DadosTests.test_valores_brasileiros_e_arredondamento) ... ok
+test_arte_e_zpl_cabem_na_zt231_e_preservam_todos_os_pixels (test_aplicativo.ImpressaoTests.test_arte_e_zpl_cabem_na_zt231_e_preservam_todos_os_pixels) ... ok
+test_driver_assinaturas_em_windows (test_aplicativo.ImpressaoTests.test_driver_assinaturas_em_windows) ... skipped 'Requer Windows para conferir estruturas nativas'
+test_layout_erro_legivel_e_modelo_sem_logo (test_aplicativo.ImpressaoTests.test_layout_erro_legivel_e_modelo_sem_logo) ... ok
+test_spooler_nao_reenvia_lote_e_trata_escrita_parcial (test_aplicativo.ImpressaoTests.test_spooler_nao_reenvia_lote_e_trata_escrita_parcial) ... ok
+test_zpl_bit_padding_e_tipos_de_midia (test_aplicativo.ImpressaoTests.test_zpl_bit_padding_e_tipos_de_midia) ... ok
+test_26_etiquetas_12x6_preservam_pixels_textos_e_precos_no_zpl (test_hypera.HyperaTests.test_26_etiquetas_12x6_preservam_pixels_textos_e_precos_no_zpl) ... ok
+test_26_produtos_correspondem_as_regras_e_valores_da_planilha (test_hypera.HyperaTests.test_26_produtos_correspondem_as_regras_e_valores_da_planilha) ... ok
+test_abreviaturas_genericas_preservam_leve_pague_e_copias (test_hypera.HyperaTests.test_abreviaturas_genericas_preservam_leve_pague_e_copias) ... ok
+test_arredondamento_independente_preserva_total_e_preco_cada (test_hypera.HyperaTests.test_arredondamento_independente_preserva_total_e_preco_cada) ... ok
+test_combos_comuns_de_2_a_6_unidades (test_hypera.HyperaTests.test_combos_comuns_de_2_a_6_unidades) ... ok
+test_regras_e_precos_contraditorios_nao_sao_impressos (test_hypera.HyperaTests.test_regras_e_precos_contraditorios_nao_sao_impressos) ... ok
+test_todos_os_textos_encaixam_nos_tamanhos_e_modelos (test_hypera.HyperaTests.test_todos_os_textos_encaixam_nos_tamanhos_e_modelos) ... ok
+test_botao_no_topo_visivel_em_janelas_menores (test_interface.InterfaceTests.test_botao_no_topo_visivel_em_janelas_menores) ... ok
+test_dialogo_nao_imprime_dimensoes_que_nao_cabem (test_interface.InterfaceTests.test_dialogo_nao_imprime_dimensoes_que_nao_cabem) ... ok
+test_dialogo_reduz_tamanho_e_arte_antes_de_imprimir (test_interface.InterfaceTests.test_dialogo_reduz_tamanho_e_arte_antes_de_imprimir) ... ok
+test_medida_padrao_e_troca_de_tamanho_invalidam_lote (test_interface.InterfaceTests.test_medida_padrao_e_troca_de_tamanho_invalidam_lote) ... ok
+test_sem_impressora_orienta_sem_enviar (test_interface.InterfaceTests.test_sem_impressora_orienta_sem_enviar) ... ok
+test_ambiente_copiado_de_outro_pc_nao_impede_preparacao (test_preparacao.PreparacaoTests.test_ambiente_copiado_de_outro_pc_nao_impede_preparacao) ... ok
+test_bibliotecas_instaladas_nao_abrem_instalador (test_preparacao.PreparacaoTests.test_bibliotecas_instaladas_nao_abrem_instalador) ... ok
+test_openpyxl_ausente_abre_instalador_antes_da_interface (test_preparacao.PreparacaoTests.test_openpyxl_ausente_abre_instalador_antes_da_interface) ... ok
+test_pacote_incompleto_exibe_qual_arquivo_falta (test_preparacao.PreparacaoTests.test_pacote_incompleto_exibe_qual_arquivo_falta) ... ok
+test_usa_o_python_preparado_mesmo_com_outro_python_no_pc (test_preparacao.PreparacaoTests.test_usa_o_python_preparado_mesmo_com_outro_python_no_pc) ... ok
+test_versao_antiga_de_excel_tambem_pede_preparacao (test_preparacao.PreparacaoTests.test_versao_antiga_de_excel_tambem_pede_preparacao) ... ok
+test_12x6_todos_produtos_em_203_e_300_dpi (test_tamanho.TamanhoTests.test_12x6_todos_produtos_em_203_e_300_dpi) ... ok
+test_driver_desenha_no_tamanho_fisico_selecionado (test_tamanho.TamanhoTests.test_driver_desenha_no_tamanho_fisico_selecionado) ... ok
+test_driver_nao_pode_ignorar_escala_100_e_ampliar (test_tamanho.TamanhoTests.test_driver_nao_pode_ignorar_escala_100_e_ampliar) ... ok
+test_driver_que_ignora_medida_nao_amplia_para_a4 (test_tamanho.TamanhoTests.test_driver_que_ignora_medida_nao_amplia_para_a4) ... ok
+test_driver_recebe_medidas_e_escala_100_do_papel (test_tamanho.TamanhoTests.test_driver_recebe_medidas_e_escala_100_do_papel) ... ok
+test_medidas_e_escala_invalidas_nao_geram_etiqueta (test_tamanho.TamanhoTests.test_medidas_e_escala_invalidas_nao_geram_etiqueta) ... ok
+test_medidas_menores_personalizadas_e_orientacoes (test_tamanho.TamanhoTests.test_medidas_menores_personalizadas_e_orientacoes) ... ok
+test_reduzir_arte_preserva_papel_borda_e_centraliza_conteudo (test_tamanho.TamanhoTests.test_reduzir_arte_preserva_papel_borda_e_centraliza_conteudo) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 24.212s
+
+OK (skipped=1)
