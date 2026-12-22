@@ -33,8 +33,8 @@ COMEÇAR OU ATUALIZAR
 3. Execute ABRIR.bat na pasta principal.
    O programa principal é central_etiquetas.py.
    Na primeira abertura, as dependências são instaladas e a central abre ao terminar.
-4. Se precisar, o instalador único verifica as duas áreas.
-   Você também pode executar INSTALAR_TUDO.bat manualmente.
+4. O mesmo ABRIR.bat prepara o ambiente quando necessário e abre o aplicativo.
+   Para forçar a preparação manualmente, execute INSTALAR_TUDO.bat.
    São necessários Python 3.10+ com Tcl/Tk, Pillow, openpyxl e xlrd.
    O instalador usa internet para as bibliotecas. Se faltar Python, ele indica
    o instalador oficial. Também reconhece o Python particular do Encanta Cliente.
