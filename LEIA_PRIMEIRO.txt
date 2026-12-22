@@ -13,7 +13,7 @@ Barra de status, embaixo: mostra “Pronto” ou a operação em andamento.
 Início: tela de boas-vindas com um cartão para cada área.
 O aplicativo reabre na última área usada, no mesmo tamanho e lugar da tela.
 Há uma tela de abertura com o logotipo enquanto a janela é preparada.
-Para ter o ícone na Área de Trabalho, execute CRIAR_ATALHO.bat uma vez.
+O ícone na Área de Trabalho é criado sozinho na primeira abertura.
 ABRIR.bat e o atalho abrem a janela sem a tela preta de console.
 Atalhos: Ctrl+0 Início, Ctrl+1 Vacinas, Ctrl+2 Encanta Cliente.
 
@@ -34,10 +34,10 @@ COMEÇAR OU ATUALIZAR
    O programa principal é central_etiquetas.py.
    Na primeira abertura, as dependências são instaladas e a central abre ao terminar.
 4. O mesmo ABRIR.bat prepara o ambiente quando necessário e abre o aplicativo.
-   Para forçar a preparação manualmente, execute INSTALAR_TUDO.bat.
    São necessários Python 3.10+ com Tcl/Tk, Pillow, openpyxl e xlrd.
-   O instalador usa internet para as bibliotecas. Se faltar Python, ele indica
-   o instalador oficial. Também reconhece o Python particular do Encanta Cliente.
+   A preparação usa internet. Se faltar Python, o ABRIR.bat tenta instalá-lo
+   pelo Windows (winget) e, se não conseguir, abre o site oficial. Também reconhece o Python
+   particular do Encanta Cliente.
 
 AS DUAS ABAS
 Vacinas: abre o editor e a impressão de etiquetas de vacinas.

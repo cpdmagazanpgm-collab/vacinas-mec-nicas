@@ -16,8 +16,7 @@ etiqueta continuam sendo sinalizados para você corrigir ou deixar o campo vazio
 COMEÇAR OU ATUALIZAR NO WINDOWS
 1. Feche a versão anterior e extraia TODO o ZIP. Não execute dentro do ZIP.
 2. Execute ABRIR.bat. Ele prepara as dependências quando necessário e abre a central.
-   Para forçar a preparação manualmente, execute INSTALAR_TUDO.bat.
-   São necessários Python 3.10+ com Tcl/Tk, Pillow e xlrd. O instalador usa internet.
+   São necessários Python 3.10+ com Tcl/Tk, Pillow e xlrd. A preparação usa internet.
    Não precisa instalar Excel nem LibreOffice para ler os formatos suportados.
 3. O último preenchimento deste computador é recuperado. Os dados são preservados.
    O antigo modelo Automático passa a Completo, exibindo fabricante e fabricação.

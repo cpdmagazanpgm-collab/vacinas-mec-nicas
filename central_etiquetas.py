@@ -105,17 +105,17 @@ def oferecer_instalacao(ausentes):
                  f'\n\nPython em uso:\n{sys.executable}\n\nDeseja instalar agora? (precisa de internet)')
         if not messagebox.askyesno('Central de etiquetas — módulos ausentes', texto, parent=raiz):
             return False
-        instalador = BASE / 'INSTALAR_TUDO.bat'
+        instalador = BASE / 'ABRIR.bat'
         if os.name == 'nt' and instalador.exists():
             os.startfile(str(instalador))
-            messagebox.showinfo('Central de etiquetas', 'O instalador foi aberto.\nQuando ele terminar, abra ABRIR.bat.', parent=raiz)
+            messagebox.showinfo('Central de etiquetas', 'A preparação foi aberta.\nA central abrirá quando ela terminar.', parent=raiz)
             return True
         resultado = subprocess.run([sys.executable, '-m', 'pip', 'install', '-r', str(BASE / 'requirements.txt')])
         if resultado.returncode == 0:
             messagebox.showinfo('Central de etiquetas', 'Módulos instalados. Abra a central novamente.', parent=raiz)
             return True
         messagebox.showerror('Central de etiquetas', 'A instalação não foi concluída.\n'
-                             'Execute INSTALAR_TUDO.bat ou instale: ' + ', '.join(ausentes), parent=raiz)
+                             'Execute ABRIR.bat ou instale: ' + ', '.join(ausentes), parent=raiz)
         return False
     finally:
         raiz.destroy()
@@ -531,7 +531,7 @@ class CentralEtiquetas:
                 child.destroy()
             error = traceback.format_exc()
             logging.error('Não foi possível abrir %s\n%s', AREAS[key], error)
-            ttk.Label(page, text='Não foi possível abrir esta área.\nExecute INSTALAR_TUDO.bat e tente novamente.',
+            ttk.Label(page, text='Não foi possível abrir esta área.\nExecute ABRIR.bat e tente novamente.',
                       padding=20, wraplength=500).pack(anchor='w')
             ttk.Button(page, text='Tentar novamente', command=lambda: self.retry(key)).pack(anchor='w', padx=20)
             self.status.definir(f'Não foi possível abrir {AREAS[key]}', False)
@@ -811,7 +811,7 @@ def main():
         path.write_text(error, encoding='utf-8')
         if os.name == 'nt':
             import ctypes
-            ctypes.windll.user32.MessageBoxW(None, f'Não foi possível iniciar.\nExecute INSTALAR_TUDO.bat.\n\nDetalhes: {path}', 'Central de etiquetas', 0x10)
+            ctypes.windll.user32.MessageBoxW(None, f'Não foi possível iniciar.\nExecute ABRIR.bat.\n\nDetalhes: {path}', 'Central de etiquetas', 0x10)
         else:
             print(error, file=sys.stderr)
         raise SystemExit(1)

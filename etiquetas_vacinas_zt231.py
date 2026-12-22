@@ -57,7 +57,7 @@ except ImportError:
 
 def need_pillow():
     if Image is None:
-        raise RuntimeError('Pillow não está instalado. Execute INSTALAR_TUDO.bat primeiro.')
+        raise RuntimeError('Pillow não está instalado. Abra pelo ABRIR.bat.')
 
 
 def normalized(value):
@@ -2352,7 +2352,7 @@ def main():
         try:
             path = storage_dir() / 'erro_inicio.txt'
             path.write_text(error, encoding='utf-8')
-            text = f'Não foi possível iniciar: {exc}\n\nExecute INSTALAR_TUDO.bat.\nDetalhes: {path}'
+            text = f'Não foi possível iniciar: {exc}\n\nExecute ABRIR.bat.\nDetalhes: {path}'
             if os.name == 'nt':
                 import ctypes
                 ctypes.windll.user32.MessageBoxW(None, text, APP_NAME, 0x10)

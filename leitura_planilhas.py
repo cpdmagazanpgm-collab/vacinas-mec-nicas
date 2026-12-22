@@ -226,7 +226,7 @@ def read_xls(path):
     try:
         import xlrd
     except ImportError as exc:
-        raise RuntimeError('Para abrir Excel antigo (.xls), execute INSTALAR_TUDO.bat nesta versão.') from exc
+        raise RuntimeError('Para abrir Excel antigo (.xls), abra pelo ABRIR.bat.') from exc
     with xlrd.open_workbook(str(path), on_demand=True, formatting_info=True, ragged_rows=True) as book:
         sheets = []
         for name in book.sheet_names():
