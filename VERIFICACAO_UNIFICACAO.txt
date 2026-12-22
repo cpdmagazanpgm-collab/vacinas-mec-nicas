@@ -2,8 +2,8 @@ CENTRAL DE ETIQUETAS 2.1 — VERIFICAÇÃO DA UNIFICAÇÃO
 Preparação: 21/10/2026
 
 Uma janela com duas abas: Vacinas e Encanta Cliente.
-Entrada principal: ABRIR.bat, INICIAR.cmd ou Central_Etiquetas.pyw.
-Os atalhos antigos do Encanta Cliente também abrem a central completa.
+Entrada única: ABRIR.bat na pasta principal.
+O instalador e o arquivo de dependências também são únicos e ficam na pasta principal.
 
 ARQUIVO RECEBIDO
 Mecânicas farmacia Encanta Cliente.rar foi extraído e comparado com os módulos.

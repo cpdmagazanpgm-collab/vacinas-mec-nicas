@@ -30,8 +30,8 @@ etiquetas ficam prontas. A arte, os preços e o ZPL não foram alterados.
 COMEÇAR OU ATUALIZAR
 1. Feche as versões anteriores dos aplicativos.
 2. Extraia TODO o ZIP para uma pasta. Não execute dentro do ZIP.
-3. Execute ABRIR.bat, INICIAR.cmd ou Central_Etiquetas.pyw na mesma pasta.
-   O programa principal é central_etiquetas.py (também aberto por central etiquetas.pyw).
+3. Execute ABRIR.bat na pasta principal.
+   O programa principal é central_etiquetas.py.
 4. Se faltar uma dependência, o instalador único verifica as duas áreas.
    Você também pode executar INSTALAR_TUDO.bat manualmente.
    São necessários Python 3.10+ com Tcl/Tk, Pillow, openpyxl e xlrd.
@@ -62,7 +62,7 @@ Como no aplicativo recebido, em uma nova sessão importe a planilha de ofertas.
 Durante a sessão, voltar da aba Vacinas não exige importar nem gerar novamente.
 Em telas menores, os cartões ficam empilhados e os controles passam de linha.
 Use a rolagem da área para alcançar a lista, a prévia e os comandos inferiores.
-Ajuda detalhada: Encanta_Cliente/COMO_USAR.html e Encanta_Cliente/LEIA_PRIMEIRO.txt.
+Ajuda detalhada: Encanta_Cliente/COMO_USAR.html.
 
 VACINAS
 Continuam disponíveis a importação XLSX, XLS, ODS e CSV, a associação de colunas,
@@ -98,12 +98,11 @@ Para levar o preenchimento das vacinas a outro PC, use Salvar preenchimento
 na aba Vacinas e depois Abrir preenchimento no computador de destino.
 
 ABERTURA E PASTAS
-A entrada principal deste pacote é ABRIR.bat ou Central_Etiquetas.pyw na pasta externa.
+A única entrada deste pacote é ABRIR.bat na pasta principal.
 A pasta Encanta_Cliente contém o módulo e o material original de ofertas.
 Mantenha todas as pastas junto dos scripts, incluindo assets, recursos e planilhas.
 Não é necessário abrir os dois aplicativos separadamente para usar a central.
-Os atalhos INICIAR.cmd e encanta_cliente.py/.pyw dentro de Encanta_Cliente
-também abrem a central completa, com as duas abas. Há uma única instalação.
+Há uma única instalação e um único arquivo de dependências na pasta principal.
 O ambiente virtual antigo incluído no RAR não é reutilizado ou distribuído.
 
 ARQUIVO ENCANTA CLIENTE CONFERIDO

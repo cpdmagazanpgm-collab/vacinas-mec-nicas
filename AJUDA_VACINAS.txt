@@ -140,10 +140,6 @@ O ZPL usa 8 pontos/mm, sem ampliação pelo driver. Calibre a mídia na impresso
 O aviso de envio confirma a fila/rede; o alinhamento físico depende da sua bobina.
 Se houver erro após começar o envio, confira a fila antes de reenviar o lote.
 
-REFERÊNCIA DO SCRIPT ANTERIOR
-encanta_cliente.py é um iniciador que importa app.preparacao e app.interface.
-Esses módulos não foram enviados. Este aplicativo é independente.
-
 VERIFICAÇÕES
 Leitura real da planilha recebida e arquivos XLS, ODS, FODS, CSV, TSV, XML e HTML;
 zeros à esquerda, datas, colunas manuais, quantidades, campos opcionais, sessões,
