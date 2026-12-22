@@ -32,7 +32,8 @@ COMEÇAR OU ATUALIZAR
 2. Extraia TODO o ZIP para uma pasta. Não execute dentro do ZIP.
 3. Execute ABRIR.bat na pasta principal.
    O programa principal é central_etiquetas.py.
-4. Se faltar uma dependência, o instalador único verifica as duas áreas.
+   Na primeira abertura, as dependências são instaladas e a central abre ao terminar.
+4. Se precisar, o instalador único verifica as duas áreas.
    Você também pode executar INSTALAR_TUDO.bat manualmente.
    São necessários Python 3.10+ com Tcl/Tk, Pillow, openpyxl e xlrd.
    O instalador usa internet para as bibliotecas. Se faltar Python, ele indica

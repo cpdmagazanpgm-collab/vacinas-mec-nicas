@@ -3,6 +3,8 @@ setlocal EnableExtensions
 chcp 65001 >nul
 cd /d "%~dp0"
 title Preparar Central de Etiquetas FarmaLider
+set "CENTRAL_OPEN_AFTER_INSTALL="
+if /i "%~1"=="--abrir-ao-finalizar" set "CENTRAL_OPEN_AFTER_INSTALL=1"
 echo Preparando Encanta Cliente e Vacinas na mesma janela...
 echo.
 
@@ -39,12 +41,18 @@ python -m venv ".venv"
 if not exist ".venv\Scripts\python.exe" goto falha
 ".venv\Scripts\python.exe" -m pip install -r "%~dp0requirements.txt"
 if errorlevel 1 goto falha
-".venv\Scripts\python.exe" -c "import tkinter,xlrd,openpyxl; from PIL import Image,ImageFont,ImageTk; print('Dependencias verificadas.')"
+".venv\Scripts\python.exe" -c "import sys,tkinter,xlrd,openpyxl; from PIL import Image,ImageFont,ImageTk,ImageWin; from importlib.metadata import version; assert sys.version_info >= (3,10); assert (3,1,5) <= tuple(map(int,version('openpyxl').split('.')[:3])) < (4,0,0); assert (10,4) <= tuple(map(int,version('Pillow').split('.')[:2])) < (13,0); assert (2,0,1) <= tuple(map(int,version('xlrd').split('.')[:3])) < (3,0,0); print('Python, Tcl/Tk e dependencias verificadas.')"
 if errorlevel 1 goto falha
 echo.
-echo Preparacao concluida. Abra o arquivo ABRIR.bat.
+echo Preparacao concluida.
 echo A impressora Zebra deve estar instalada no Windows ou acessivel pela rede.
+if "%CENTRAL_OPEN_AFTER_INSTALL%"=="1" goto abrir_central
+echo Abra ABRIR.bat para iniciar a central.
 pause
+exit /b 0
+
+:abrir_central
+echo Abrindo a Central de etiquetas...
 exit /b 0
 
 :falha
