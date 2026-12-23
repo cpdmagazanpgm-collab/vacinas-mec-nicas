@@ -18,6 +18,7 @@ import sys
 import traceback
 import tkinter as tk
 from tkinter import ttk, messagebox
+from types import SimpleNamespace
 
 from interface_compartilhada import (aplicar_tema, ScrollArea, BG, MenuLateral, BarraStatus, Abertura,
                                      escala_da_tela, ACCENT, LINE, INK, MUTED)
@@ -139,6 +140,7 @@ class CentralEtiquetas:
     def __init__(self, root, *, initial_tab=None, restore=True, abertura=None):
         self.root = root
         self.abertura = abertura
+        self.restore = restore
         self.controllers = {}
         self.loading = set()
         self.active = None
@@ -230,7 +232,7 @@ class CentralEtiquetas:
         root.minsize(min(640, tela[0] - 40), min(440, tela[1] - 90))
         # No Windows a janela abre maximizada, como antes. Com a janela ainda escondida (tela de
         # abertura), isso é feito em mostrar(); se ela já estiver visível, logo após montar a tela.
-        self.maximizar = os.name == 'nt' and bool(self.prefs.get('maximizada', True))
+        self.maximizar = self.restore and os.name == 'nt' and bool(self.prefs.get('maximizada', True))
         if self.maximizar and root.state() != 'withdrawn':
             root.after_idle(lambda: root.state('zoomed'))
 
@@ -461,10 +463,18 @@ class CentralEtiquetas:
             else:
                 self.subtitle.pack(anchor='w')
         self._aplicar_menu()
+        if self.pages.get('inicio') is not None:
+            self.root.after_idle(lambda: self._reorganizar_inicio(
+                SimpleNamespace(width=self.pages['inicio'].winfo_width())))
 
     def _aplicar_menu(self):
         largura = self.root.winfo_width()
-        estreita = 1 < largura < int(1500 * self.f)
+        try:
+            largura_solicitada = int(str(self.root.geometry()).split('+', 1)[0].split('x', 1)[0])
+            largura = largura_solicitada
+        except (TypeError, ValueError, IndexError):
+            pass
+        estreita = 1 < largura < 1400
         recolher = self.menu_pref if self.menu_pref is not None else estreita
         if recolher != self.menu.recolhido:
             self.menu.recolher(recolher)
