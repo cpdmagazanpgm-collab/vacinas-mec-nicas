@@ -38,7 +38,7 @@ def _foto_botao(root, lado, raio, fundo, borda=None, espessura=1, *, margem, ele
     face = (lateral, lateral, n - 1 - lateral, n - 1 - (m * 2 if elevado else m + m // 2))
     imagem = Image.new('RGBA', (n, n), (0, 0, 0, 0))
     if sombra:
-        desce, desfoque, opacidade = (m * 3 // 2, m * 2 // 3, 120) if elevado else (m // 2, m // 3, 50)
+        desce, desfoque, opacidade = (m * 3 // 2, m * 2 // 3, 185) if elevado else (m // 3, m // 4, 40)
         ImageDraw.Draw(imagem).rounded_rectangle(
             [(face[0] + s, face[1] + desce), (face[2] - s, face[3] + desce)], radius=raio * s,
             fill=(16, 30, 62, opacidade))
@@ -101,10 +101,10 @@ def tema_moderno(root, style):
         fotos.append(foto)
         return foto
 
-    margem = max(2, round(2 * f))
+    margem = max(3, round(3 * f))
 
     def face(fundo, contorno=None, espessura=1, **efeito):
-        foto = _foto_botao(root, lado, raio, fundo, contorno, espessura, margem=margem, **efeito)
+        foto = _foto_botao(root, int(34 * f), raio, fundo, contorno, espessura, margem=margem, **efeito)
         fotos.append(foto)
         return foto
 
