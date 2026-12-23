@@ -9,7 +9,7 @@ import logging
 import tkinter as tk
 from tkinter import ttk
 
-from PIL import Image, ImageDraw, ImageTk
+from PIL import Image, ImageDraw, ImageFilter, ImageTk
 
 from interface_compartilhada import BG, ACCENT, LINE, INK, MUTED, escala_da_tela
 
@@ -27,6 +27,29 @@ def _foto(root, largura, altura, raio, fundo, borda=None, espessura=1):
     return ImageTk.PhotoImage(imagem.resize((largura, altura), Image.LANCZOS), master=root)
 
 
+def _foto_botao(root, lado, raio, fundo, borda=None, espessura=1, *, margem, elevado=False, sombra=True):
+    """Face de botão com sombra. Elevado: ocupa mais área, sobe e ganha sombra mais funda (lift).
+
+    O tamanho da imagem não muda, então os controles vizinhos não se movem.
+    """
+    s = 4
+    n, m = lado * s, margem * s
+    lateral = 0 if elevado else m
+    face = (lateral, lateral, n - 1 - lateral, n - 1 - (m * 2 if elevado else m + m // 2))
+    imagem = Image.new('RGBA', (n, n), (0, 0, 0, 0))
+    if sombra:
+        desce, desfoque, opacidade = (m * 3 // 2, m * 2 // 3, 120) if elevado else (m // 2, m // 3, 50)
+        ImageDraw.Draw(imagem).rounded_rectangle(
+            [(face[0] + s, face[1] + desce), (face[2] - s, face[3] + desce)], radius=raio * s,
+            fill=(16, 30, 62, opacidade))
+        imagem = imagem.filter(ImageFilter.GaussianBlur(desfoque))
+    frente = Image.new('RGBA', (n, n), (0, 0, 0, 0))
+    ImageDraw.Draw(frente).rounded_rectangle(
+        face, radius=raio * s, fill=fundo, outline=borda, width=espessura * s if borda else 0)
+    imagem.alpha_composite(frente)
+    return ImageTk.PhotoImage(imagem.resize((lado, lado), Image.LANCZOS), master=root)
+
+
 def _caixa(root, lado, marcada, borda, fundo):
     s = 4
     n = lado * s
@@ -36,6 +59,32 @@ def _caixa(root, lado, marcada, borda, fundo):
     if marcada:
         d.line([(n * .23, n * .52), (n * .43, n * .72), (n * .78, n * .30)], fill='white', width=n // 8, joint='curve')
     return ImageTk.PhotoImage(imagem.resize((lado + 6, lado), Image.LANCZOS), master=root)
+
+
+def fundo_botao(style, botao, cor):
+    """Pinta a folga em volta do botão (usada pelo lift) com a cor de quem está atrás dele."""
+    atual = str(botao.cget('style')) or 'TButton'
+    base = atual.split('.', 1)[1] if atual.startswith('Fundo_') else atual
+    nome = f"Fundo_{cor.lstrip('#')}.{base}"
+    style.configure(nome, background=cor)
+    style.map(nome, background=[('disabled', cor), ('active', cor)])
+    if nome != atual:
+        botao.configure(style=nome)
+
+
+def _casar_fundo(style, botao):
+    try:
+        pai = botao.master
+        if isinstance(pai, tk.Canvas):
+            return  # quem desenha no canvas informa a cor (ver interface_inicio.Destaque)
+        if isinstance(pai, ttk.Widget):
+            cor = style.lookup(str(pai.cget('style')) or pai.winfo_class(), 'background')
+        else:
+            cor = pai.cget('background')
+        r, g, b = pai.winfo_rgb(cor or BG)
+        fundo_botao(style, botao, f'#{r >> 8:02x}{g >> 8:02x}{b >> 8:02x}')
+    except (AttributeError, tk.TclError):
+        logging.debug('Fundo do botão não identificado', exc_info=True)
 
 
 def tema_moderno(root, style):
@@ -52,8 +101,15 @@ def tema_moderno(root, style):
         fotos.append(foto)
         return foto
 
-    def elemento(nome, normal, estados):
-        style.element_create(nome, 'image', normal, *estados, border=borda, padding=0, sticky='nsew')
+    margem = max(2, round(2 * f))
+
+    def face(fundo, contorno=None, espessura=1, **efeito):
+        foto = _foto_botao(root, lado, raio, fundo, contorno, espessura, margem=margem, **efeito)
+        fotos.append(foto)
+        return foto
+
+    def elemento(nome, normal, estados, canto=borda):
+        style.element_create(nome, 'image', normal, *estados, border=canto, padding=0, sticky='nsew')
 
     botoes = {
         # estilo: (normal, sobre, pressionado, desligado, contorno, texto, texto desligado)
@@ -65,11 +121,11 @@ def tema_moderno(root, style):
     try:
         for estilo, (normal, sobre, press, off, contorno, texto, texto_off) in botoes.items():
             nome = estilo.replace('.', '_') + '.face'
-            elemento(nome, peca(normal, contorno), [
-                ('disabled', peca(off, '#e1e6ef' if contorno else None)),
-                ('pressed', peca(press, ACCENT if contorno else None)),
-                ('active', peca(sobre, ACCENT if contorno else None)),
-                ('focus', peca(normal, ACCENT if contorno else '#9dbcff', 2))])
+            elemento(nome, face(normal, contorno), [
+                ('disabled', face(off, '#e1e6ef' if contorno else None, sombra=False)),
+                ('pressed', face(press, ACCENT if contorno else None)),
+                ('active', face(sobre, ACCENT if contorno else None, elevado=True)),
+                ('focus', face(normal, ACCENT if contorno else '#9dbcff', 2))], canto=raio + margem * 2)
             style.layout(estilo, [(nome, {'sticky': 'nswe', 'children': [
                 ('Button.padding', {'sticky': 'nswe', 'children': [('Button.label', {'sticky': 'nswe'})]})]})])
             style.configure(estilo, background=BG, foreground=texto, anchor='center')
@@ -116,6 +172,7 @@ def tema_moderno(root, style):
             style.configure(estilo, troughcolor='#eef1f7', background='#c3cde0', bordercolor='#eef1f7',
                             lightcolor='#c3cde0', darkcolor='#c3cde0', gripcount=0, arrowsize=int(11 * f))
             style.map(estilo, background=[('pressed', ACCENT), ('active', '#9eadca')])
+        root.bind_class('TButton', '<Map>', lambda e: _casar_fundo(style, e.widget), add='+')
     except tk.TclError:
         logging.exception('Tema arredondado indisponível; mantido o tema padrão')
 
