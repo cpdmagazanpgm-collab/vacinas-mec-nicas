@@ -10,7 +10,7 @@ from tkinter import ttk
 from PIL import Image, ImageDraw, ImageTk
 
 from interface_compartilhada import BG, ACCENT, LINE, INK, MUTED
-from interface_extras import Painel, Filtros, SUAVE, VERDE, AMBAR
+from interface_extras import Painel, Filtros, SUAVE, VERDE, AMBAR, fundo_botao
 
 DIAS = ('segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado', 'domingo')
 MESES = ('janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro',
@@ -91,6 +91,7 @@ class Destaque(tk.Canvas):
             saida = Image.new('RGB', (w, h), BG)
             saida.paste(fundo, (0, 0), redondo)
             self.foto = ImageTk.PhotoImage(saida, master=self)
+            self.cor_fundo = saida
         self.delete('all')
         self.create_image(0, 0, image=self.foto, anchor='nw')
         x = int(28 * f)
@@ -101,6 +102,10 @@ class Destaque(tk.Canvas):
         if w > 620 * f:
             self.create_text(w - x, 40 * f, anchor='e', tags='hora', fill='white', font=('Segoe UI', 30, 'bold'))
             self.create_window(w - x, h - 36 * f, window=self.botao, anchor='e')
+            # O botão fica sobre o degradê: a folga dele usa a cor da faixa naquele ponto.
+            meio = max(0, w - x - self.botao.winfo_reqwidth() // 2)
+            r, g, b = self.cor_fundo.getpixel((min(w - 1, meio), min(h - 1, int(h - 36 * f))))
+            fundo_botao(ttk.Style(self), self.botao, f'#{r:02x}{g:02x}{b:02x}')
         else:
             self.create_text(-200, -200, tags='hora')
         self.atualizar()
